@@ -1,0 +1,14 @@
+name: Daily LinkedIn Trigger
+
+on:
+  schedule:
+    - cron: "45 3 * * *"   # Runs at 9:15 AM India Time (IST=UTC+5:30)
+  workflow_dispatch:       # Allows manual triggering from GitHub UI
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Make webhook
+        run: |
+          curl -X POST "https://hook.eu1.make.com/gw5ozvk6aozk6of1ec2pgwopgvbi9f2s"
